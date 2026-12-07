@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan alimentario saludable y rutina de ejercicios diarios: comidas sencillas, ejercicios y hábitos para cuidar tu salud.">
+<title>Plan Alimentario Saludable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky nav, hero with photo mosaic, three meal chapters (photo + ingredients left, steps right),
+   six exercise cards in a grid, four habit cards, one dark closing band. */
+:root {
+  --bg: #f3f7f2;
+  --surface: #ffffff;
+  --soft: #e5efe3;
+  --fg: #14261b;
+  --muted: #4d6154;
+  --line: #d6e2d4;
+  --brand: #1f5b34;
+  --brand-text: #1f5b34;
+  --on-brand: #f4faf3;
+  --accent-soft: #fbeccb;
+  --accent-ink: #6b4700;
+  --band-bg: #1b4a2c;
+  --band-fg: #eef6ec;
+  --band-muted: #b7d2bd;
+  --shadow: 0 1px 2px rgba(20, 38, 27, .06), 0 10px 30px -12px rgba(20, 38, 27, .18);
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1712;
+    --surface: #15231b;
+    --soft: #1c3025;
+    --fg: #e8f0e9;
+    --muted: #9db3a2;
+    --line: #26392d;
+    --brand: #6fc68b;
+    --brand-text: #8bd7a3;
+    --on-brand: #0e1712;
+    --accent-soft: #3a2d0e;
+    --accent-ink: #f0c866;
+    --band-bg: #163123;
+    --band-fg: #e8f0e9;
+    --band-muted: #9db3a2;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -12px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1712;
+  --surface: #15231b;
+  --soft: #1c3025;
+  --fg: #e8f0e9;
+  --muted: #9db3a2;
+  --line: #26392d;
+  --brand: #6fc68b;
+  --brand-text: #8bd7a3;
+  --on-brand: #0e1712;
+  --accent-soft: #3a2d0e;
+  --accent-ink: #f0c866;
+  --band-bg: #163123;
+  --band-fg: #e8f0e9;
+  --band-muted: #9db3a2;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -12px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 30;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) { .wrap { padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); } }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.nav a {
+  text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; transition: background-color .2s, color .2s;
+}
+.nav a:hover { background: var(--soft); color: var(--fg); }
+@media (max-width: 520px) { .brand { display: none; } .nav { width: 100%; justify-content: space-between; } }
+
+/* ---------- hero ---------- */
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px);
+  align-items: center; padding-block: clamp(40px, 7vw, 96px);
+}
+.eyebrow {
+  font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-text);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ""; width: 22px; height: 1.5px; background: currentColor; }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 5.4vw, 4rem);
+  line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; margin-top: 18px;
+}
+.hero h1 em { font-style: italic; color: var(--brand-text); }
+.lead { margin-top: 22px; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 52ch; text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: .95rem;
+  padding: 12px 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  transition: transform .2s, background-color .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.meta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.meta b { color: var(--fg); font-weight: 600; }
+
+.mosaic {
+  display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px;
+  aspect-ratio: 1 / 1; max-width: 560px; width: 100%; justify-self: end;
+}
+.mosaic .ph { border-radius: 22px; }
+.mosaic .ph:first-child { grid-row: span 2; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .mosaic { justify-self: stretch; max-width: none; aspect-ratio: 16 / 11; }
+}
+
+/* ---------- image frames ---------- */
+.ph { position: relative; overflow: hidden; background: var(--soft); }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.ph.fit img { object-fit: contain; }
+.ph.fit::before {
+  content: ""; position: absolute; inset: -24px; background: var(--src) center / cover no-repeat;
+  filter: blur(22px) saturate(1.05); opacity: .95;
+}
+
+/* ---------- sections ---------- */
+.section { padding-block: clamp(48px, 8vw, 104px); }
+.section-head { max-width: 62ch; margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head h2 {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.08; letter-spacing: -.02em; margin-top: 14px; text-wrap: balance;
+}
+.section-head p { margin-top: 16px; color: var(--muted); font-size: 1.08rem; text-wrap: pretty; }
+
+/* ---------- meals ---------- */
+.meal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.meal + .meal { margin-top: clamp(56px, 8vw, 104px); padding-top: clamp(56px, 8vw, 104px); border-top: 1px solid var(--line); }
+.meal-title { grid-column: 1 / -1; }
+.meal-title h3 {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  letter-spacing: -.02em; line-height: 1.1; margin-top: 10px; text-wrap: balance;
+}
+.meal-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.meal-side .ph { aspect-ratio: 4 / 3; border-radius: 22px; box-shadow: var(--shadow); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+.panel h4, .steps-label {
+  margin: 0 0 14px; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+.ingredients { display: grid; gap: 8px; }
+.ingredients li { position: relative; padding-left: 20px; }
+.ingredients li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+.benefit { background: var(--soft); border-radius: 18px; padding: 20px 24px; }
+.benefit h4 { margin: 0 0 6px; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-text); }
+.benefit p { color: var(--fg); text-wrap: pretty; }
+.steps { counter-reset: step; min-width: 0; }
+.steps li { counter-increment: step; position: relative; padding: 2px 0 20px 48px; text-wrap: pretty; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--soft); color: var(--brand-text);
+  font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.steps li::after { content: ""; position: absolute; left: 14.5px; top: 36px; bottom: 6px; width: 1px; background: var(--line); }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:last-child::after { display: none; }
+.steps strong { font-weight: 700; background: var(--accent-soft); color: var(--accent-ink); padding: 0 6px; border-radius: 6px; white-space: nowrap; }
+@media (max-width: 860px) { .meal { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- exercises ---------- */
+.exercises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px; }
+@media (min-width: 1040px) { .exercises { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); min-width: 0; }
+.card .ph { aspect-ratio: 16 / 9; }
+.card-body { display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 26px; flex: 1; }
+.card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; letter-spacing: -.015em; line-height: 1.15; margin-top: 8px; }
+.card .eyebrow { font-size: .72rem; }
+.dose { display: flex; align-items: baseline; gap: 10px; background: var(--accent-soft); color: var(--accent-ink); border-radius: 12px; padding: 10px 14px; width: fit-content; max-width: 100%; }
+.dose span { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.dose b { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.how { display: grid; gap: 9px; font-size: .95rem; color: var(--muted); }
+.how li { position: relative; padding-left: 18px; text-wrap: pretty; }
+.how li::before { content: ""; position: absolute; left: 1px; top: .72em; width: 6px; height: 1.5px; background: var(--brand); }
+
+/* ---------- habits ---------- */
+.habits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; }
+.habit .ph { aspect-ratio: 3 / 2; border-radius: 20px; }
+.habit h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; letter-spacing: -.015em; margin-top: 18px; }
+.habit p { margin-top: 6px; color: var(--muted); text-wrap: pretty; }
+
+/* ---------- closing ---------- */
+.closing { background: var(--band-bg); color: var(--band-fg); }
+.closing .wrap { padding-block: clamp(56px, 9vw, 112px); }
+.closing .eyebrow { color: var(--band-muted); }
+.closing p.big {
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 3.1vw, 2.2rem); line-height: 1.3;
+  letter-spacing: -.01em; max-width: 30em; margin-top: 20px; text-wrap: pretty;
+}
+.site-footer .wrap { padding-block: 28px; color: var(--muted); font-size: .85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Plan saludable</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#alimentacion">Alimentación</a>
+      <a href="#ejercicios">Ejercicios</a>
+      <a href="#habitos">Hábitos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Alimentación y movimiento</span>
+        <h1>Plan alimentario saludable y <em>rutina de ejercicios</em> diarios</h1>
+        <p class="lead">Mantén una alimentación saludable, obtén energía durante el día y fortalece tu cuerpo con ejercicios diarios. Las comidas son sencillas, económicas y fáciles de preparar en casa.</p>
+        <div class="cta">
+          <a class="btn primary" href="#alimentacion">Ver las comidas</a>
+          <a class="btn" href="#ejercicios">Ver la rutina</a>
+        </div>
+        <p class="meta"><span><b>3</b> comidas</span><span><b>6</b> ejercicios</span><span><b>4</b> hábitos</span></p>
+      </div>
+      <div class="mosaic" aria-hidden="false">
+        <div class="ph"><img src="img/pollo.jpg" alt="Plato con pollo a la plancha, arroz y ensalada fresca"></div>
+        <div class="ph"><img src="img/avena.jpg" alt="Tazón de avena con rodajas de plátano"></div>
+        <div class="ph"><img src="img/yogur.jpg" alt="Yogur natural con fresas, plátano y almendras"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="alimentacion">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Plan alimentario</span>
+        <h2>Tres comidas para tener energía todo el día</h2>
+        <p>Desayuno, almuerzo y cena con ingredientes de todos los días y preparaciones paso a paso.</p>
+      </div>
+
+      <article class="meal" id="desayuno">
+        <div class="meal-title">
+          <span class="eyebrow">Desayuno</span>
+          <h3>Avena con plátano y leche</h3>
+        </div>
+        <div class="meal-side">
+          <div class="ph"><img src="img/avena.jpg" alt="Tazón de avena con rodajas de plátano, canela y un vaso de leche"></div>
+          <div class="panel">
+            <h4>Ingredientes</h4>
+            <ul class="ingredients">
+              <li>½ taza de avena</li>
+              <li>1 plátano mediano</li>
+              <li>1 vaso de leche</li>
+              <li>1 cucharadita de miel (opcional)</li>
+              <li>Una pizca de canela</li>
+            </ul>
+          </div>
+          <div class="benefit">
+            <h4>Beneficios</h4>
+            <p>Proporciona energía, fibra y nutrientes importantes para comenzar el día.</p>
+          </div>
+        </div>
+        <div>
+          <p class="steps-label">Preparación detallada</p>
+          <ol class="steps">
+            <li>Primero, coloca todos los ingredientes sobre una mesa limpia para tenerlos listos antes de comenzar.</li>
+            <li>Después, coloca una olla pequeña sobre la cocina y agrega el vaso de leche. Enciende el fuego a temperatura media y espera a que la leche empiece a calentarse, evitando que hierva demasiado.</li>
+            <li>Luego, incorpora la media taza de avena y comienza a remover lentamente con una cuchara para evitar que se pegue en el fondo de la olla.</li>
+            <li>Deja cocinar la mezcla durante aproximadamente 3 a 5 minutos, removiendo constantemente hasta conseguir una consistencia cremosa y suave.</li>
+            <li>Mientras se cocina la avena, lava el plátano, retira su cáscara y córtalo en rodajas pequeñas.</li>
+            <li>Cuando la avena esté lista, apaga la cocina y deja reposar durante un minuto para que se enfríe un poco.</li>
+            <li>Finalmente, sirve la avena en un plato hondo o recipiente, coloca las rodajas de plátano encima y agrega un poco de canela y miel si deseas.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="meal" id="almuerzo">
+        <div class="meal-title">
+          <span class="eyebrow">Almuerzo</span>
+          <h3>Pollo a la plancha con arroz y ensalada</h3>
+        </div>
+        <div class="meal-side">
+          <div class="ph"><img src="img/pollo.jpg" alt="Plato con pollo a la plancha, arroz blanco y ensalada de lechuga y tomate"></div>
+          <div class="panel">
+            <h4>Ingredientes</h4>
+            <ul class="ingredients">
+              <li>1 filete de pechuga de pollo</li>
+              <li>½ taza de arroz</li>
+              <li>2 hojas de lechuga</li>
+              <li>1 tomate mediano</li>
+              <li>½ limón</li>
+              <li>1 cucharadita de aceite</li>
+              <li>Una pizca de sal y pimienta</li>
+            </ul>
+          </div>
+          <div class="benefit">
+            <h4>Beneficios</h4>
+            <p>Aporta proteínas para los músculos, carbohidratos para obtener energía y vitaminas provenientes de las verduras.</p>
+          </div>
+        </div>
+        <div>
+          <p class="steps-label">Preparación detallada</p>
+          <ol class="steps">
+            <li>Primero, lava bien tus manos y limpia la superficie donde vas a preparar los alimentos. Coloca todos los ingredientes y utensilios necesarios.</li>
+            <li>Para preparar el arroz, mide media taza y lávalo suavemente con agua. Después, colócalo en una olla con agua suficiente y una pizca de sal.</li>
+            <li>Enciende la cocina y deja cocinar el arroz a fuego medio hasta que absorba el agua y quede suave. Cuando esté listo, apaga el fuego y déjalo reposar tapado.</li>
+            <li>A continuación, toma la pechuga de pollo y lávala o manipúlala siguiendo buenas prácticas de higiene alimentaria, evitando salpicar agua. Sécala con papel de cocina.</li>
+            <li>Coloca el pollo en un recipiente y agrega el jugo de medio limón, una pizca de sal y pimienta. Deja reposar durante unos 5 minutos para que absorba los condimentos.</li>
+            <li>Después, calienta una sartén o plancha y agrega una cucharadita de aceite. Cuando esté caliente, coloca cuidadosamente el filete de pollo.</li>
+            <li>Cocina el pollo por ambos lados hasta que esté completamente cocido por dentro. Debe alcanzar una temperatura interna segura de <strong>74 °C</strong>.</li>
+            <li>Para preparar la ensalada, lava muy bien las hojas de lechuga y el tomate. Corta la lechuga en trozos pequeños y el tomate en rodajas.</li>
+            <li>Coloca las verduras en un recipiente y añade unas gotas de limón. Puedes agregar una pizca de sal para darle más sabor.</li>
+            <li>Finalmente, sirve el arroz en un plato, coloca el pollo a la plancha a un lado y acompaña con la ensalada fresca.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="meal" id="cena">
+        <div class="meal-title">
+          <span class="eyebrow">Cena</span>
+          <h3>Yogur natural con frutas, almendras y tostada integral</h3>
+        </div>
+        <div class="meal-side">
+          <div class="ph"><img src="img/yogur.jpg" alt="Tazón de yogur natural con fresas, plátano y almendras"></div>
+          <div class="panel">
+            <h4>Ingredientes</h4>
+            <ul class="ingredients">
+              <li>1 taza de yogur natural sin azúcar</li>
+              <li>½ taza de fresas</li>
+              <li>1 plátano pequeño</li>
+              <li>Un puñado pequeño de almendras</li>
+              <li>1 tostada integral</li>
+            </ul>
+          </div>
+          <div class="benefit">
+            <h4>Beneficios</h4>
+            <p>Contiene proteínas, calcio, fibra y grasas saludables. La tostada integral ayuda a completar la cena.</p>
+          </div>
+        </div>
+        <div>
+          <p class="steps-label">Preparación detallada</p>
+          <ol class="steps">
+            <li>Primero, reúne todos los ingredientes y busca un recipiente mediano donde puedas preparar la cena.</li>
+            <li>Lava cuidadosamente las fresas con agua potable para retirar cualquier suciedad que puedan tener. Después, retira las hojas y córtalas en trozos pequeños.</li>
+            <li>A continuación, pela el plátano y córtalo en rodajas delgadas para que sea más fácil mezclarlo con los demás ingredientes.</li>
+            <li>Toma un recipiente limpio y vierte la taza de yogur natural. Remueve suavemente con una cuchara para conseguir una textura uniforme.</li>
+            <li>Luego, agrega las fresas y las rodajas de plátano sobre el yogur, distribuyéndolas de manera uniforme.</li>
+            <li>Después, incorpora las almendras. Si deseas, puedes partirlas en trozos pequeños para mezclarlas mejor con las frutas.</li>
+            <li>Mientras tanto, coloca una tostada integral en una tostadora o sartén limpia y caliéntala durante unos minutos hasta que quede ligeramente dorada.</li>
+            <li>Finalmente, coloca el yogur con frutas en un plato o recipiente y acompáñalo con la tostada integral.</li>
+            <li>Sirve inmediatamente para disfrutar de una cena fresca, nutritiva y fácil de preparar.</li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="ejercicios" style="background: var(--surface); border-block: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Rutina de ejercicios diarios</span>
+        <h2>Seis ejercicios para ganar resistencia y fuerza</h2>
+        <p>Mejora la resistencia física, fortalece los músculos y mantén el cuerpo activo.</p>
+      </div>
+
+      <div class="exercises">
+        <article class="card">
+          <div class="ph"><img src="img/caminata.jpg" alt="Mujer haciendo una caminata rápida por un parque"></div>
+          <div class="card-body">
+            <div><span class="eyebrow">Ejercicio 1</span><h3>Caminata rápida</h3></div>
+            <p class="dose"><span>Duración</span><b>10–15 min</b></p>
+            <ul class="how">
+              <li>Busca un lugar seguro y despejado para realizar la caminata.</li>
+              <li>Comienza caminando lentamente durante los primeros minutos para preparar el cuerpo.</li>
+              <li>Aumenta poco a poco la velocidad hasta conseguir un ritmo más rápido.</li>
+              <li>Mantén la espalda recta y mueve los brazos de manera natural mientras caminas.</li>
+              <li>Respira de forma constante y procura mantener un ritmo que te permita hablar sin demasiado esfuerzo.</li>
+              <li>Al finalizar, disminuye la velocidad y camina lentamente durante un minuto.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ph"><img src="img/sentadillas.jpg" alt="Guía de la forma correcta de una sentadilla, vista lateral"></div>
+          <div class="card-body">
+            <div><span class="eyebrow">Ejercicio 2</span><h3>Sentadillas</h3></div>
+            <p class="dose"><span>Series</span><b>2 × 10</b></p>
+            <ul class="how">
+              <li>Colócate de pie sobre una superficie firme y separa los pies aproximadamente al ancho de los hombros.</li>
+              <li>Mantén la espalda recta, la mirada hacia adelante y los brazos extendidos al frente para mantener el equilibrio.</li>
+              <li>Comienza a flexionar lentamente las rodillas y lleva la cadera hacia atrás, como si fueras a sentarte en una silla.</li>
+              <li>Baja hasta donde te resulte cómodo, procurando que las rodillas sigan la dirección de los pies.</li>
+              <li>Mantén la posición durante un segundo sin encorvar la espalda.</li>
+              <li>Después, empuja suavemente con los pies para regresar a la posición inicial.</li>
+              <li>Repite el movimiento hasta completar las 10 repeticiones y descansa antes de realizar la segunda serie.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ph fit" style="--src: url(img/flexiones.jpg)"><img src="img/flexiones.jpg" alt="Flexiones de brazos: posición A arriba y posición B abajo"></div>
+          <div class="card-body">
+            <div><span class="eyebrow">Ejercicio 3</span><h3>Flexiones de brazos</h3></div>
+            <p class="dose"><span>Series</span><b>2 × 8</b></p>
+            <ul class="how">
+              <li>Colócate boca abajo sobre una colchoneta o superficie cómoda.</li>
+              <li>Apoya las palmas de las manos en el suelo, un poco más separadas que los hombros.</li>
+              <li>Si eres principiante, apoya también las rodillas para facilitar el ejercicio.</li>
+              <li>Mantén el abdomen firme y comienza a flexionar lentamente los codos.</li>
+              <li>Baja el pecho hacia el suelo sin dejar caer completamente el cuerpo.</li>
+              <li>Después, empuja con las manos para regresar lentamente a la posición inicial.</li>
+              <li>Repite el movimiento hasta completar las 8 repeticiones.</li>
+              <li>Descansa unos segundos y realiza la segunda serie.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ph"><img src="img/plancha.jpg" alt="Mujer en plancha sobre los antebrazos con el cuerpo en línea recta"></div>
+          <div class="card-body">
+            <div><span class="eyebrow">Ejercicio 4</span><h3>Plancha abdominal</h3></div>
+            <p class="dose"><span>Series</span><b>2 × 15–20 s</b></p>
+            <ul class="how">
+              <li>Colócate boca abajo sobre una colchoneta.</li>
+              <li>Apoya los antebrazos en el suelo, manteniendo los codos debajo de los hombros.</li>
+              <li>Extiende las piernas hacia atrás y apoya las puntas de los pies.</li>
+              <li>Levanta el cuerpo de manera que la espalda, la cadera y las piernas formen una línea recta.</li>
+              <li>Contrae suavemente el abdomen para mantener una postura estable.</li>
+              <li>Mantén la posición durante 15 a 20 segundos, respirando normalmente.</li>
+              <li>Baja lentamente las rodillas y descansa antes de repetir el ejercicio.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ph fit" style="--src: url(img/saltos.jpg)"><img src="img/saltos.jpg" alt="Saltos en el lugar: posición inicial y posición con brazos arriba"></div>
+          <div class="card-body">
+            <div><span class="eyebrow">Ejercicio 5</span><h3>Saltos en el lugar</h3></div>
+            <p class="dose"><span>Series</span><b>2 × 15 s</b></p>
+            <ul class="how">
+              <li>Colócate de pie con las piernas juntas y los brazos a los lados del cuerpo.</li>
+              <li>Flexiona ligeramente las rodillas para preparar el movimiento.</li>
+              <li>Realiza un pequeño salto separando las piernas y levantando los brazos por encima de la cabeza.</li>
+              <li>Vuelve a saltar para juntar las piernas y bajar los brazos.</li>
+              <li>Continúa repitiendo el movimiento de forma coordinada durante 15 segundos.</li>
+              <li>Descansa y repite una segunda serie.</li>
+              <li>Si no puedes saltar, realiza el movimiento alternando los pies sin despegar ambos del suelo.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ph fit" style="--src: url(img/estiramientos.jpg)"><img src="img/estiramientos.jpg" alt="Mujer de pie sobre una colchoneta con los brazos extendidos a los lados"></div>
+          <div class="card-body">
+            <div><span class="eyebrow">Ejercicio 6</span><h3>Estiramientos</h3></div>
+            <p class="dose"><span>Duración</span><b>5 min</b></p>
+            <ul class="how">
+              <li>Colócate de pie y respira profundamente para relajar el cuerpo.</li>
+              <li>Levanta los brazos lentamente por encima de la cabeza y estira todo el cuerpo durante unos segundos.</li>
+              <li>Después, lleva suavemente un brazo hacia el pecho y mantenlo con ayuda de la otra mano.</li>
+              <li>Cambia de brazo y repite el mismo movimiento.</li>
+              <li>Luego, flexiona ligeramente una pierna y estira la otra hacia atrás para relajar los músculos de las piernas.</li>
+              <li>Cambia de pierna y repite el estiramiento.</li>
+              <li>Finalmente, realiza movimientos suaves de hombros y cuello, sin forzar ninguna articulación.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="habitos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Recomendaciones</span>
+        <h2>Cuatro hábitos para una vida saludable</h2>
+      </div>
+      <div class="habits">
+        <article class="habit">
+          <div class="ph"><img src="img/agua.jpg" alt="Vaso de agua sobre una mesa"></div>
+          <h3>Tomar agua</h3>
+          <p>Bebe agua durante todo el día para mantenerte hidratado.</p>
+        </article>
+        <article class="habit">
+          <div class="ph"><img src="img/frutas.jpg" alt="Canasta con frutas y verduras variadas"></div>
+          <h3>Comer frutas y verduras</h3>
+          <p>Incluye diferentes frutas y verduras en tus comidas.</p>
+        </article>
+        <article class="habit">
+          <div class="ph"><img src="img/dormir.jpg" alt="Mujer durmiendo tranquila en una cama con luz de la mañana"></div>
+          <h3>Dormir bien</h3>
+          <p>Procura dormir entre 8 y 10 horas si eres adolescente.</p>
+        </article>
+        <article class="habit">
+          <div class="ph"><img src="img/actitud.jpg" alt="Mujer sonriendo al aire libre con luz de atardecer"></div>
+          <h3>Mantener una actitud positiva</h3>
+          <p>Cuida tu bienestar y dedica tiempo a actividades que disfrutes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <span class="eyebrow">Conclusión</span>
+      <p class="big">Mantener una alimentación equilibrada y realizar actividad física diariamente son hábitos importantes para cuidar nuestra salud. No es necesario preparar comidas complicadas ni realizar ejercicios demasiado difíciles; lo importante es ser constante, descansar adecuadamente y cuidar nuestro cuerpo.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Plan alimentario saludable y rutina de ejercicios diarios.</span>
+    <span>Información general. Ante cualquier condición de salud, consulta con un profesional.</span>
+  </div>
+</footer>
+
+</body>
+</html>
